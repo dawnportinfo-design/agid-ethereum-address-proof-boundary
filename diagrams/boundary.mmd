@@ -1,0 +1,13 @@
+flowchart TD
+  AMT["AMT envelope"]
+  ZK["ZK proof bundle"]
+  Contract["AGID interoperability contracts"]
+  Eth["Ethereum root anchor"]
+  Offchain["Off-chain registry and audit"]
+
+  AMT --> ZK
+  ZK --> Contract
+  Contract --> Eth
+  Contract --> Offchain
+  Offchain --> ZK
+

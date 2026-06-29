@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agid.example/schemas/ethereum-anchor-v0.1.json",
+  "title": "AGID Ethereum Anchor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "chainId",
+    "anchorType",
+    "root",
+    "policyHash",
+    "profileId",
+    "createdAt"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "agid-ethereum-anchor-v0.1" },
+    "chainId": { "type": "integer", "minimum": 1 },
+    "anchorType": {
+      "enum": ["registry_root", "revocation_root", "freshness_root", "policy_hash", "proof_profile"]
+    },
+    "root": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "policyHash": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "profileId": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" }
+  }
+}
+

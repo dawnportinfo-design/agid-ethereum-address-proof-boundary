@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agid.example/schemas/verifier-policy-anchor-v0.1.json",
+  "title": "Verifier Policy Anchor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "policyId", "policyHash", "acceptedPredicates", "maxAgeDays"],
+  "properties": {
+    "schemaVersion": { "const": "verifier-policy-anchor-v0.1" },
+    "policyId": { "type": "string", "minLength": 1 },
+    "policyHash": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "acceptedPredicates": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "region_membership",
+          "quality_threshold",
+          "consent_scope",
+          "freshness",
+          "not_revoked",
+          "delivery_zone_eligibility",
+          "anonymous_rate_limit",
+          "postal_equivalent_membership"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "maxAgeDays": { "type": "integer", "minimum": 0, "maximum": 3660 }
+  }
+}
+
