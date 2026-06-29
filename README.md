@@ -3,6 +3,9 @@
 AGID Ethereum Address Proof Boundary defines how AGID can interoperate with
 Ethereum-style ecosystems without placing address content on chain.
 
+For Ethereum high-tier public-good readiness, read
+[`grant-readiness/ethereum-high-tier-roadmap.md`](grant-readiness/ethereum-high-tier-roadmap.md).
+
 This repository is intentionally a boundary repository. It is not a claim that
 AGID requires Ethereum, nor that private address data should be stored on any
 blockchain.

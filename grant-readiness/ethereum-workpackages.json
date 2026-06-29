@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "agid-ethereum-workpackages-v0.1",
+  "strategy": "esp-wishlist-rfp-aligned-public-good",
+  "budgetPolicy": "milestone-based-no-fixed-public-ceiling",
+  "proposalTextPolicy": "applicant-written",
+  "workPackages": [
+    {
+      "id": "eth-wp1-boundary-release",
+      "title": "Release Ethereum address proof boundary",
+      "phase": "initial",
+      "repos": ["agid-ethereum-address-proof-boundary"],
+      "deliverables": [
+        "boundary schemas",
+        "event shape documentation",
+        "on-chain and off-chain separation rules",
+        "non-claims and safety notes",
+        "release tag"
+      ],
+      "verification": ["npm run verify"],
+      "publicGood": "gives Ethereum builders a reusable boundary for address proof roots and policies",
+      "independentValue": true,
+      "ethereumFit": "root anchors, verifier policies, and proof profile identifiers"
+    },
+    {
+      "id": "eth-wp2-public-signal-profile",
+      "title": "Public-signal safety profile",
+      "phase": "initial",
+      "repos": ["zk-address-predicates", "agid-ethereum-address-proof-boundary"],
+      "deliverables": [
+        "public-signal matrix",
+        "verifier policy schema",
+        "safe and rejected signal fixtures",
+        "proof request demo"
+      ],
+      "verification": ["npm run verify in both repositories"],
+      "publicGood": "makes selective disclosure reviewable by wallets and verifiers",
+      "independentValue": true,
+      "ethereumFit": "fits verifier policies and proof request UX"
+    },
+    {
+      "id": "eth-wp3-nullifier-revocation-freshness",
+      "title": "Nullifier, revocation, and freshness roots",
+      "phase": "initial-or-follow-up",
+      "repos": ["zk-address-predicates", "agid-ethereum-address-proof-boundary"],
+      "deliverables": [
+        "nullifier scope model",
+        "revocation checkpoint model",
+        "freshness checkpoint model",
+        "negative linkability fixtures"
+      ],
+      "verification": ["npm run verify"],
+      "publicGood": "helps verifiers prevent replay while minimizing cross-use linkability",
+      "independentValue": true,
+      "ethereumFit": "uses roots and checkpoints rather than address content"
+    },
+    {
+      "id": "eth-wp4-proof-profile-registry",
+      "title": "Open proof profile registry",
+      "phase": "follow-up",
+      "repos": ["agid-ethereum-address-proof-boundary", "agid-interoperability-contracts"],
+      "deliverables": [
+        "proof profile id schema",
+        "policy hash schema",
+        "registry lifecycle model",
+        "downgrade protection tests"
+      ],
+      "verification": ["npm run verify"],
+      "publicGood": "lets independent applications agree on proof profiles",
+      "independentValue": true,
+      "ethereumFit": "registry anchors and policy hashes"
+    },
+    {
+      "id": "eth-wp5-circuit-readiness",
+      "title": "Circuit-readiness specification",
+      "phase": "follow-up",
+      "repos": ["zk-address-predicates"],
+      "deliverables": [
+        "relation definitions",
+        "public input list",
+        "witness boundary table",
+        "audit checklist",
+        "out-of-scope statement"
+      ],
+      "verification": ["npm run verify"],
+      "publicGood": "moves from ZK-ready model to circuit-reviewable specification",
+      "independentValue": true,
+      "ethereumFit": "prepares proof systems without overclaiming circuit security"
+    },
+    {
+      "id": "eth-wp6-wallet-app-integration",
+      "title": "Wallet and app proof-request integration",
+      "phase": "follow-up",
+      "repos": ["zk-address-predicates", "agid-ethereum-address-proof-boundary"],
+      "deliverables": [
+        "proof request UX state machine",
+        "wallet-facing policy labels",
+        "rejection reason taxonomy",
+        "demo transcript"
+      ],
+      "verification": ["npm run verify"],
+      "publicGood": "helps users understand what is being proved without exposing address content",
+      "independentValue": true,
+      "ethereumFit": "wallet-mediated proof requests"
+    },
+    {
+      "id": "eth-wp7-security-review",
+      "title": "Security and release hardening",
+      "phase": "later-hardening",
+      "repos": ["zk-address-predicates", "agid-ethereum-address-proof-boundary"],
+      "deliverables": [
+        "threat model",
+        "release checklist",
+        "negative fixtures",
+        "external review preparation"
+      ],
+      "verification": ["npm run verify", "publication safety scan"],
+      "publicGood": "turns the boundary into reviewable Ethereum public infrastructure",
+      "independentValue": true,
+      "ethereumFit": "security-reviewed public-good profile"
+    }
+  ]
+}
+
