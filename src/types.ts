@@ -29,7 +29,7 @@ export type VerifierPolicyAnchor = {
   schemaVersion: 'verifier-policy-anchor-v0.1';
   policyId: string;
   policyHash: `0x${string}`;
-  acceptedPredicates: PredicateName[];
+  acceptedPredicates: readonly PredicateName[];
   maxAgeDays: number;
 };
 
@@ -39,4 +39,3 @@ export type ChainField = {
   name: string;
   value: string;
 };
-
