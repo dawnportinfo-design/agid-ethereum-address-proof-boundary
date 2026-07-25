@@ -56,6 +56,19 @@ Only public, non-address content may be anchored:
 - issuer registry id;
 - event metadata with no private address content.
 
+## Ethereum Boundary Test Focus
+
+The reference tests now cover:
+
+- threat model coverage for disclosure, stale roots, policy confusion, AMT
+  uncertainty, metadata linkability, issuer registry centralization, and replay;
+- root anchoring fixtures for registry, revocation, freshness, policy, and proof
+  profile anchors;
+- negative fixtures for stale roots, predicate-policy mismatch, ambiguous AMT
+  state, malformed roots, and address-shaped chain fields;
+- non-claims tests that reject overstatements about Ethereum, root anchors,
+  profile ids, ZK validity, nullifiers, and policy hashes.
+
 ## What Must Stay Off Chain
 
 - address text;
